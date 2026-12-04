@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MallMatrix — Mall Inventory & Stock Management Platform</title>
+  <meta name="description"
+    content="MallMatrix: Enterprise Mall Inventory Management System with automated reordering, AI Copilot, POS sales analytics, staff duty rosters, and tenant store management.">
+  <link rel="icon" type="image/jpeg" href="/mallmatrix_logo.jpg">
+  <link rel="apple-touch-icon" href="/mallmatrix_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- ========================================================
+       1. LANDING PAGE VIEW (Rendered at "/")
+       ======================================================== -->
+  <div class="lp-root" id="view-landing" style="display: none;">
+    <!-- HERO SECTION (Full-Screen, Uncut Background Video) -->
+    <section class="lp-hero" aria-label="Hero Section">
+      <!-- Uncut, Opaque Background Video -->
+      <video class="lp-video-bg" autoplay loop muted playsinline aria-hidden="true">
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260210_031346_d87182fb-b0af-4273-84d1-c6fd17d6bf0f.mp4"
+          type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Top Overlay Navbar -->
+      <header class="lp-navbar">
+        <!-- White Inline SVG Logo Wordmark -->
+        <a href="#top" class="lp-logo" aria-label="MallMatrix Home">
+          <svg class="lp-logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="10" height="10" rx="3" fill="#FFFFFF" />
+            <rect x="16" y="2" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.8" />
+            <rect x="2" y="16" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.8" />
+            <rect x="16" y="16" width="10" height="10" rx="3" fill="#7B39FC" />
+          </svg>
+          <span class="lp-logo-text">MallMatrix</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="lp-desktop-nav" aria-label="Main Navigation">
+          <ul class="lp-nav-links">
+            <li><a href="#top" class="lp-nav-link">Home</a></li>
+            <li>
+              <a href="#features" class="lp-nav-link lp-nav-link-dropdown">
+                <span>Features</span>
+                <svg class="lp-chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </a>
+            </li>
+            <li><a href="/login" class="lp-nav-link" onclick="MallApp.navigateRoute('/login', event)">Dashboard</a></li>
+            <li><a href="#contact" class="lp-nav-link">Contact us</a></li>
+          </ul>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="lp-nav-actions">
+          <a href="/login" class="lp-btn-signin" onclick="MallApp.navigateRoute('/login', event)">Sign In</a>
+          <a href="/login" class="lp-btn-getstarted" onclick="MallApp.navigateRoute('/login', event)">Get Started</a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="lp-hamburger-btn" id="lpHamburgerBtn" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="lpMobileMenu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Mobile Full-Screen Overlay Menu -->
+      <div class="lp-mobile-menu" id="lpMobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu"
+        hidden>
+        <div class="lp-mobile-menu-inner">
+          <div class="lp-mobile-menu-header">
+            <a href="#top" class="lp-logo lp-mobile-logo" aria-label="MallMatrix Home">
+              <svg class="lp-logo-icon" width="26" height="26" viewBox="0 0 28 28" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="10" height="10" rx="3" fill="#FFFFFF" />
+                <rect x="16" y="2" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.8" />
+                <rect x="2" y="16" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.8" />
+                <rect x="16" y="16" width="10" height="10" rx="3" fill="#7B39FC" />
+              </svg>
+              <span class="lp-logo-text">MallMatrix</span>
+            </a>
+            <button class="lp-close-btn" id="lpCloseBtn" aria-label="Close navigation menu">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="lp-mobile-nav" aria-label="Mobile Links">
+            <ul class="lp-mobile-links">
+              <li><a href="#top" class="lp-mobile-link">Home</a></li>
+              <li><a href="#features" class="lp-mobile-link">Features</a></li>
+              <li><a href="/login" class="lp-mobile-link" onclick="MallApp.navigateRoute('/login', event)">Dashboard</a>
+              </li>
+              <li><a href="#contact" class="lp-mobile-link">Contact us</a></li>
+            </ul>
+          </nav>
+
+          <div class="lp-mobile-actions">
+            <a href="/login" class="lp-btn-signin lp-mobile-btn" onclick="MallApp.navigateRoute('/login', event)">Sign
+              In</a>
+            <a href="/login" class="lp-btn-getstarted lp-mobile-btn"
+              onclick="MallApp.navigateRoute('/login', event)">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Hero Main Content -->
+      <main class="lp-hero-content">
+        <!-- Headline with Italic "and" -->
+        <h1 class="lp-headline">
+          Orchestrate your mall's inventory instantly <span class="lp-headline-italic">and</span> effortlessly
+        </h1>
+
+        <!-- Subtext -->
+        <p class="lp-subtext">
+          Real-time POS telemetry, automated restocking and an AI Copilot across every tenant store. Spot stock-outs
+          before they happen and run your whole mall from one dashboard.
+        </p>
+      </main>
+    </section>
+
+    <!-- Interactive Demo Modal for "Book a Free Demo" -->
+    <div class="lp-modal-backdrop" id="lpDemoModal" role="dialog" aria-modal="true" aria-labelledby="lpDemoModalTitle"
+      hidden>
+      <div class="lp-modal-card">
+        <div class="lp-modal-head">
+          <h2 id="lpDemoModalTitle" class="lp-modal-title">Book a Free MallMatrix Demo</h2>
+          <button type="button" class="lp-modal-close" id="lpDemoModalClose" aria-label="Close demo booking modal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <p class="lp-modal-desc">See how MallMatrix manages 48+ retail stores with automated reordering and live AI
+          Copilot telemetry.</p>
+        <form class="lp-modal-form" id="lpDemoForm">
+          <div class="lp-form-field">
+            <label for="lpDemoName" class="lp-form-label">Full Name</label>
+            <input type="text" id="lpDemoName" class="lp-form-input" placeholder="e.g. Alex Rivera" required>
+          </div>
+          <div class="lp-form-field">
+            <label for="lpDemoEmail" class="lp-form-label">Work Email</label>
+            <input type="email" id="lpDemoEmail" class="lp-form-input" placeholder="e.g. alex@grandmall.com" required>
+          </div>
+          <div class="lp-form-field">
+            <label for="lpDemoMall" class="lp-form-label">Mall / Property Name</label>
+            <input type="text" id="lpDemoMall" class="lp-form-input" placeholder="e.g. Grand Horizon Mall" required>
+          </div>
+          <button type="submit" class="lp-btn-demo lp-modal-submit">Confirm Demo Request</button>
+        </form>
+        <div class="lp-modal-success" id="lpDemoSuccess" hidden>
+          <svg class="lp-success-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7B39FC"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <h3>Demo Request Confirmed!</h3>
+          <p>Our mall operations team will connect with you within 2 hours. You can also explore the live dashboard
+            directly.</p>
+          <a href="/login" class="lp-btn-start" style="display:inline-block; margin-top:14px;"
+            onclick="MallApp.navigateRoute('/login', event)">Open Live
+            Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating AI Copilot Button (bottom-right, links to login view) -->
+    <a href="/login" class="lp-floating-copilot" title="Open MallMatrix AI Copilot" aria-label="Open AI Copilot"
+      onclick="MallApp.navigateRoute('/login', event)">
+      <span class="lp-copilot-glow-ring"></span>
+      <span class="lp-copilot-sparkle-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z" />
+          <path d="M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
+        </svg>
+      </span>
+      <span class="lp-copilot-floating-text">AI Copilot</span>
+    </a>
+  </div>
+
+  <!-- ========================================================
+       1.5. LOGIN PAGE VIEW (Rendered at "/login")
+       ======================================================== -->
+  <div class="login-page-view" id="view-login" style="display: none;">
+    <!-- TOP BAR -->
+    <header class="login-top-bar" aria-label="Login Header">
+      <a href="/" class="login-brand" onclick="MallApp.navigateRoute('/', event)" title="MallMatrix Home">
+        <div class="login-brand-logo-wrap">
+          <img src="/mallmatrix_logo.jpg" alt="MallMatrix Logo" class="login-brand-logo-img">
+        </div>
+        <span class="login-brand-name">Mall<span class="login-brand-highlight">Matrix</span></span>
+      </a>
+
+      <div class="login-top-actions">
+        <a href="/" class="login-back-home-link" onclick="MallApp.navigateRoute('/', event)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to home</span>
+        </a>
+
+        <!-- Header Theme Toggle Button -->
+        <button type="button" class="login-theme-toggle-btn" id="loginThemeToggleBtn" onclick="MallApp.toggleTheme()"
+          aria-label="Toggle theme" title="Toggle theme">
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CENTERED LOGIN CONTENT -->
+    <main class="login-main-container">
+      <div class="login-content-box">
+        <!-- Headings -->
+        <div class="login-header-group">
+          <h1 class="login-title">Welcome back to <span class="login-title-accent">MallMatrix</span></h1>
+          <p class="login-subtitle">Sign in to manage your stock, orders and tenants.</p>
+        </div>
+
+        <!-- Floating Card -->
+        <div class="login-card">
+          <!-- General Error Banner (shown if wrong credentials) -->
+          <div class="login-alert-error" id="loginAlertError" role="alert" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="loginAlertErrorText">Incorrect email or password</span>
+          </div>
+
+          <form id="loginForm" class="login-form" novalidate onsubmit="MallApp.submitLogin(event)">
+            <!-- Email Field -->
+            <div class="login-form-group">
+              <label for="loginEmail" class="login-form-label">Email address</label>
+              <input type="email" id="loginEmail" class="login-form-input" placeholder="admin@mallmatrix.com"
+                autocomplete="email" required aria-required="true" aria-invalid="false"
+                aria-describedby="loginEmailError" oninput="MallApp.validateLoginForm()"
+                onblur="MallApp.onFieldBlur('loginEmail')" />
+              <div class="login-field-error" id="loginEmailError" aria-live="polite"></div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="login-form-group">
+              <label for="loginPassword" class="login-form-label">Password</label>
+              <div class="login-password-wrap">
+                <input type="password" id="loginPassword" class="login-form-input login-password-input"
+                  placeholder="••••••••" autocomplete="current-password" required aria-required="true"
+                  aria-invalid="false" aria-describedby="loginPasswordError" oninput="MallApp.validateLoginForm()"
+                  onblur="MallApp.onFieldBlur('loginPassword')" />
+                <button type="button" class="login-password-toggle-btn" id="loginPasswordToggleBtn"
+                  onclick="MallApp.togglePasswordVisibility()" aria-label="Show password" title="Show password">
+                  <!-- Eye Open Icon -->
+                  <svg class="login-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <!-- Eye Slashed Icon (hidden by default) -->
+                  <svg class="login-eye-slashed" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="display: none;">
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                    </path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <div class="login-field-error" id="loginPasswordError" aria-live="polite"></div>
+            </div>
+
+            <!-- Remember me & Forgot password row -->
+            <div class="login-options-row">
+              <label class="login-remember-wrap" for="loginRemember">
+                <input type="checkbox" id="loginRemember" class="login-checkbox">
+                <span class="login-remember-text">Remember me</span>
+              </label>
+
+              <a href="#" class="login-forgot-link" onclick="MallApp.handleForgotPassword(event)">Forgot password?</a>
+            </div>
+
+            <!-- Primary Sign in Button -->
+            <button type="submit" class="login-submit-btn" id="loginSubmitBtn" disabled>
+              <span class="login-submit-text" id="loginSubmitText">Sign in</span>
+              <span class="login-submit-spinner" id="loginSubmitSpinner" style="display: none;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  class="login-spinner-svg">
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+                </svg>
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Footer Text below Card -->
+        <p class="login-contact-admin">
+          Don't have access? <span class="login-contact-admin-highlight">Contact your administrator</span>
+        </p>
+
+        <!-- Dismissible Demo Credentials Hint (Marked for easy removal) -->
+        <div class="login-demo-hint" id="loginDemoHint">
+          <!-- DEMO LOGIN HINT: Remove or hide this block when deploying to production with real authentication -->
+          <div class="login-demo-hint-content">
+            <span class="login-demo-hint-text">
+              Demo login: <strong>admin@mallmatrix.com</strong> / <strong>Admin@123</strong>
+            </span>
+            <button type="button" class="login-demo-fill-btn" onclick="MallApp.fillDemoCredentials()"
+              title="Fill demo credentials">
+              Fill Demo
+            </button>
+          </div>
+          <button type="button" class="login-demo-close-btn" onclick="document.getElementById('loginDemoHint').remove()"
+            aria-label="Dismiss demo hint">
+            ×
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================
+       2. MAIN APP LAYOUT (Rendered at "/dashboard", "/inventory", etc.)
+       ======================================================== -->
+  <div class="app-layout" id="appLayout">
+    <!-- MOBILE OVERLAY BACKDROP -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <!-- SIDEBAR BRAND HEADER (Only Logo and Name) -->
+      <a href="/" class="sidebar-brand-header" title="Go to MallMatrix Landing Page"
+        onclick="MallApp.navigateRoute('/', event)">
+        <div class="brand-logo-wrap">
+          <img src="/mallmatrix_logo.jpg" alt="MallMatrix Logo" class="brand-logo-img">
+        </div>
+        <div class="brand-title">Mall<span class="brand-highlight">Matrix</span></div>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- CREATE NEW REORDER / PO BUTTON (Styled in Mint Green Pill) -->
+      <div class="sidebar-action-wrap">
+        <button class="btn-create-order" id="sidebarCreateOrderBtn">
+          <span class="create-order-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </span>
+          <span>Create New Order</span>
+        </button>
+      </div>
+
+      <!-- SIDEBAR NAVIGATION MENU (Exact Project Features) -->
+      <nav class="sidebar-menu" aria-label="Main Navigation">
+        <!-- 1. Dashboard (Active Solid Green Pill) -->
+        <button class="menu-item active" data-view="dashboard" id="nav-dashboard">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="12" width="4" height="9" rx="1" />
+              <rect x="10" y="7" width="4" height="14" rx="1" />
+              <rect x="17" y="3" width="4" height="18" rx="1" />
+            </svg>
+          </div>
+          <span class="menu-label">Dashboard</span>
+        </button>
+
+        <!-- 2. Inventory -->
+        <button class="menu-item" data-view="inventory" id="nav-inventory">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <span class="menu-label">Inventory</span>
+        </button>
+
+        <!-- 3. Reordering System -->
+        <button class="menu-item" data-view="reorder" id="nav-reorder">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+              <path d="M3 12a9 9 0 0 0 9 9 9 0 0 0 6.69-3" />
+            </svg>
+          </div>
+          <span class="menu-label">Reordering System</span>
+        </button>
+
+        <!-- 4. Sales Manage -->
+        <button class="menu-item" data-view="sales" id="nav-sales">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <span class="menu-label">Manage Sales</span>
+        </button>
+
+        <!-- 5. Staff Management -->
+        <button class="menu-item" data-view="staff" id="nav-staff">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <span class="menu-label">Staff Management</span>
+        </button>
+
+        <!-- 6. Tenant Stores -->
+        <button class="menu-item" data-view="tenants" id="nav-tenants">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </div>
+          <span class="menu-label">Tenant Stores</span>
+        </button>
+
+        <!-- 7. AI Copilot -->
+        <button class="menu-item copilot-item" data-view="copilot" id="nav-copilot">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              <path d="M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
+            </svg>
+          </div>
+          <span class="menu-label">AI Copilot</span>
+          <span class="badge-copilot">Smart</span>
+        </button>
+
+        <!-- 8. Export Center -->
+        <button class="menu-item" data-view="export" id="nav-export">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </div>
+          <span class="menu-label">Export Center</span>
+        </button>
+
+        <!-- Inventory Settings -->
+        <button class="menu-item" id="nav-settings" onclick="MallApp.openSettingsModal()">
+          <div class="menu-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </div>
+          <span class="menu-label">Inventory Settings</span>
+        </button>
+
+        <!-- Sidebar Collapse / Expand Toggle Button -->
+        <button type="button" class="sidebar-collapse-toggle-btn" id="sidebarCollapseBtn"
+          onclick="MallApp.toggleSidebarCollapse()" title="Toggle Sidebar (icons only)">
+          <svg class="collapse-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="11 17 6 12 11 7"></polyline>
+            <polyline points="18 17 13 12 18 7"></polyline>
+          </svg>
+          <span class="collapse-btn-text">Collapse Sidebar</span>
+        </button>
+
+        <!-- User Details at the Bottom of Sidebar -->
+        <div class="sidebar-user-footer">
+          <div class="user-footer-avatar-wrap" onclick="MallApp.navigateRoute('/profile')" style="cursor: pointer;"
+            title="View Profile">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=90&auto=format&fit=crop&q=80"
+              alt="Alex Rivera" class="user-footer-avatar user-avatar-preview">
+            <span class="user-footer-online-dot"></span>
+          </div>
+          <div class="user-footer-info" onclick="MallApp.navigateRoute('/profile')" style="cursor: pointer;"
+            title="View Profile">
+            <div class="user-footer-name">Alex Rivera</div>
+            <div class="user-footer-role">Mall Operations Lead</div>
+          </div>
+          <button class="user-footer-logout-btn" title="Log Out" onclick="MallApp.logout()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="main-content">
+      <!-- ==================== TOP REDESIGNED TWO-ROW HEADER ==================== -->
+      <header class="dashboard-header" id="mainAppHeader">
+        <!-- ROW 1: UTILITY BAR (height 64px, white background, bottom border border-slate-200, px-6, flex items-center justify-between) -->
+        <div class="header-row-utility">
+          <!-- Left: Hamburger button (<1024px) + Global Search input -->
+          <div class="header-utility-left">
+            <button type="button" class="header-hamburger-btn mobile-toggle-btn" id="mobileMenuBtn"
+              aria-label="Open Navigation" onclick="MallApp.toggleMobileSidebar()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+
+            <!-- Global Search Input (max-w-md, w-full, rounded-lg, light gray background, search icon on left, "Ctrl K" badge on right, truncates and never wraps) -->
+            <button type="button" class="header-search-bar" id="headerGlobalSearchBtn"
+              onclick="MallApp.openCommandPalette()" aria-label="Search SKUs, stores, POs (Press Ctrl K)"
+              title="Global Search (Ctrl+K)">
+              <div class="header-search-inner">
+                <svg class="header-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span class="header-search-placeholder">Search SKUs, stores, POs...</span>
+              </div>
+              <kbd class="header-search-badge">Ctrl K</kbd>
+            </button>
+          </div>
+
+          <!-- Right: Date chip, Refresh button, Notification bell, Vertical divider, Profile menu (flex items-center gap-3) -->
+          <div class="header-utility-right">
+            <!-- Multi-Mall Switcher -->
+            <select class="header-mall-switcher" id="headerMallSwitcher" onchange="MallApp.switchMall(this.value)" aria-label="Select Active Mall">
+              <option value="MALL-001">MALL-001 — City Centre Mall</option>
+            </select>
+
+            <!-- Date Chip: calendar icon + "9 Nov 2026" in short format, whitespace-nowrap, text-sm, subtle border, rounded-lg. Hide calendar icon under 640px -->
+            <div class="header-date-chip" id="headerDateChip">
+              <svg class="header-date-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span id="headerLiveDate">9 Nov 2026</span>
+            </div>
+
+            <!-- Refresh Icon Button: 36px square, ghost style, tooltip "Refresh data", spinning icon while refreshing -->
+            <button type="button" class="header-ghost-btn header-refresh-btn" id="headerRefreshDataBtn"
+              onclick="MallApp.simulateRefresh()" title="Refresh data" aria-label="Refresh data">
+              <svg class="header-refresh-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+
+            <!-- Notification Bell Icon Button: 36px square, ghost style, small red count badge (16px circle) top-right, not covering icon -->
+            <div class="notification-dropdown-wrap" id="notificationDropdownWrap">
+              <button type="button" class="header-ghost-btn header-notification-btn" id="headerNotificationBtn"
+                onclick="MallApp.toggleNotificationDropdown(event)" aria-label="Notifications" aria-haspopup="menu"
+                aria-expanded="false" title="Notifications">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge" id="notificationBadge">4</span>
+              </button>
+              <div class="notification-dropdown-menu" id="notificationDropdown" role="menu"
+                aria-label="Notifications list" style="display: none;">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Light/Dark Mode Toggle: 36px square icon button, rounded-lg, matching ghost style -->
+            <button type="button" class="header-ghost-btn header-theme-toggle-btn" id="headerThemeToggleBtn"
+              onclick="MallApp.toggleTheme()" title="Switch to dark mode" aria-label="Switch to dark mode"
+              aria-pressed="false">
+              <!-- Moon Icon (Light mode: click to switch to dark) -->
+              <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <!-- Sun Icon (Dark mode: click to switch to light) -->
+              <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </button>
+
+            <!-- Vertical Divider: h-6 w-px bg-slate-200 -->
+            <div class="header-divider" aria-hidden="true"></div>
+
+            <!-- Profile Menu: circular 36px avatar + name "Alex Rivera" + role "Mall Operations Lead" below in small gray (hide under 768px) + chevron -->
+            <div class="header-profile-wrap" id="headerProfileMenuWrap">
+              <button type="button" class="header-profile-btn" id="headerProfileBtn"
+                onclick="MallApp.handleHeaderProfileClick(event)" aria-label="User profile menu" aria-haspopup="menu"
+                aria-expanded="false">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=90&auto=format&fit=crop&q=80"
+                  alt="Alex Rivera" class="header-avatar-img user-avatar-preview">
+                <div class="header-profile-info">
+                  <span class="header-profile-name">Alex Rivera</span>
+                  <span class="header-profile-role">Mall Operations Lead</span>
+                </div>
+                <svg class="header-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <!-- Profile Dropdown (My Profile, Inventory Settings, Dark mode toggle with switch, Log out in red separated by divider) -->
+              <div class="profile-dropdown-menu" id="headerProfileDropdown" role="menu"
+                aria-label="User profile options" style="display: none;">
+                <button type="button" class="profile-menu-item" role="menuitem"
+                  onclick="MallApp.navigateRoute('/profile'); MallApp.toggleProfileDropdown(false);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span>My Profile</span>
+                </button>
+                <button type="button" class="profile-menu-item" role="menuitem"
+                  onclick="MallApp.openSettingsModal(); MallApp.toggleProfileDropdown(false);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                  </svg>
+                  <span>Inventory Settings</span>
+                </button>
+                <button type="button" class="profile-menu-item profile-theme-toggle-row" id="profileThemeToggleBtn"
+                  role="menuitem" onclick="MallApp.toggleTheme()" aria-label="Toggle dark mode" aria-checked="false">
+                  <div class="profile-theme-row-content">
+                    <svg class="profile-theme-row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span>Dark mode</span>
+                  </div>
+                  <div class="theme-mini-switch" id="profileThemeSwitch" aria-hidden="true">
+                    <span class="theme-mini-switch-thumb"></span>
+                  </div>
+                </button>
+                <div class="profile-menu-divider"></div>
+                <button type="button" class="profile-menu-item profile-logout-item" role="menuitem"
+                  onclick="MallApp.logout(); MallApp.toggleProfileDropdown(false);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                  <span>Log out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: PAGE HEADER (transparent background, px-6, py-5) -->
+        <div class="header-row-page">
+          <div class="header-page-title-wrap">
+            <!-- Top: Breadcrumb "MallMatrix › Overview › Dashboard" (text-xs, gray, current page in dark semibold, chevron separators with equal spacing) -->
+            <nav class="page-breadcrumbs" id="pageBreadcrumbs" aria-label="Breadcrumb">
+              <span class="breadcrumb-item"><a href="/dashboard" class="breadcrumb-link"
+                  onclick="MallApp.navigateRoute('/dashboard', event)">MallMatrix</a></span>
+              <span class="breadcrumb-separator">›</span>
+              <span class="breadcrumb-item breadcrumb-category" id="breadcrumbCategory">Overview</span>
+              <span class="breadcrumb-separator">›</span>
+              <span class="breadcrumb-item breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
+            </nav>
+
+            <!-- Title: Dynamic greeting "Good evening, Alex" as h1 (text-2xl, font-bold, text-slate-900, whitespace-nowrap on desktop) -->
+            <h1 class="header-page-h1" id="pageMainTitle">Good evening, Alex</h1>
+
+            <!-- Subtitle: Status message (text-sm, text-slate-500) with clickable purple links -->
+            <p class="header-page-subtitle" id="pageMainSubtitle">
+              <a href="/inventory" class="header-purple-link" onclick="MallApp.navigateRoute('/inventory', event)"><span
+                  id="subtitleCritCount">4</span> critical items</a> and
+              <a href="/tenants" class="header-purple-link" onclick="MallApp.navigateRoute('/tenants', event)">2 overdue
+                rents</a> need your attention.
+            </p>
+          </div>
+
+          <!-- Right side: Page action buttons vertically aligned to h1 (Export dropdown + Page Primary Action) -->
+          <div class="header-page-actions" id="headerPageActions">
+            <button type="button" class="btn-header-secondary-action" id="headerUploadBtn" onclick="MallApp.openUploadModal()" title="Upload CSV / Excel Dataset" aria-label="Upload Dataset">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Upload CSV</span>
+            </button>
+            <div id="headerExportBtnWrap"></div>
+            <div id="headerPrimaryActionWrap">
+              <button type="button" class="btn-header-primary-action" id="headerPrimaryActionBtn"
+                onclick="MallApp.openProductModal()" aria-label="Create New Order">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Create New Order</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- REUSABLE INLINE ERROR BANNER (Used when data fails to load) -->
+      <div id="globalErrorContainer" style="display: none; margin-bottom: 20px;"></div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 1: DASHBOARD (Orchestrator Summary, KPI Cards, Sales Trend & Agents) -->
+      <!-- ======================================================= -->
+      <div class="view-panel active" id="view-dashboard">
+        <!-- 1. ORCHESTRATOR SUMMARY BANNER -->
+        <div class="dash-card orchestrator-summary-card">
+          <div class="orch-header-row">
+            <div class="orch-title-wrap">
+              <div class="orch-status-pill">
+                <span class="orch-pulse-indicator"></span>
+                <span>AUTONOMOUS AGENT MESH ACTIVE</span>
+              </div>
+              <h2 class="orch-card-title">ORCHESTRATOR SUMMARY</h2>
+              <p class="orch-description">Central intelligence core orchestrating inventory buffers, POS telemetry
+                streams, automated PO reorders, and tenant compliance.</p>
+            </div>
+            <div class="orch-action-btns">
+              <button class="btn-orch-secondary" onclick="MallApp.runLiveOrchestratorAudit()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Run System Health Audit</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="orch-metrics-strip">
+            <div class="orch-metric-box">
+              <span class="orch-metric-label">System Synchronicity</span>
+              <div class="orch-metric-val">99.8% <span class="tag-badge tag-green info-dot-label"><span
+                    class="info-dot dot-success"></span>Optimal</span></div>
+              <span class="orch-metric-sub">Zero telemetry drops across 48 stores</span>
+            </div>
+            <div class="orch-metric-box">
+              <span class="orch-metric-label">Autonomous Sub-Agents</span>
+              <div class="orch-metric-val">5 Active <span class="tag-badge tag-cyan info-dot-label"><span
+                    class="info-dot dot-accent"></span>Connected</span></div>
+              <span class="orch-metric-sub">Inventory, Sales, Tenants, Staff, Reorder</span>
+            </div>
+            <div class="orch-metric-box">
+              <span class="orch-metric-label">Stock Replenishment Triggers</span>
+              <div class="orch-metric-val">12 Auto-POs <span class="tag-badge tag-purple info-dot-label"><span
+                    class="info-dot dot-accent"></span>In-Flight</span></div>
+              <span class="orch-metric-sub">Auto-replenishing 14 buffer breaches</span>
+            </div>
+            <div class="orch-metric-box">
+              <span class="orch-metric-label">Predicted Day Footfall</span>
+              <div class="orch-metric-val">38,420 <span class="tag-badge tag-amber info-dot-label"><span
+                    class="info-dot dot-warning"></span>+14.2% Peak</span></div>
+              <span class="orch-metric-sub">Estimated retail spending: <span
+                  id="orchEstimatedSpendingVal">$240K+</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. KPI CARDS & SALES TREND GRAPH SECTION -->
+        <div class="dashboard-section-block">
+          <div class="section-badge-header">
+            <h3 class="section-label-text">KPI Cards</h3>
+          </div>
+
+          <div class="kpi-sales-layout-grid">
+            <!-- LEFT: 3 KPI Cards Column -->
+            <div class="kpi-cards-column">
+              <!-- KPI Card 1: Revenue -->
+              <div class="dash-card kpi-item-card kpi-revenue">
+                <div class="kpi-card-header">
+                  <div class="kpi-icon-wrap icon-rev">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="12" y1="1" x2="12" y2="23" />
+                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                  </div>
+                  <div class="kpi-title-meta">
+                    <span class="kpi-label">Revenue</span>
+                    <span class="kpi-period">Gross Today</span>
+                  </div>
+                  <span class="kpi-growth-badge positive">+18.4%</span>
+                </div>
+                <div class="kpi-value-row">
+                  <span class="kpi-main-val" id="kpiRevenueVal">$148,250.00</span>
+                </div>
+                <div class="kpi-footer-note">
+                  <span>Aggregated across 48 tenant retail POS terminals</span>
+                </div>
+              </div>
+
+              <!-- KPI Card 2: Stock-out -->
+              <div class="dash-card kpi-item-card kpi-stockout">
+                <div class="kpi-card-header">
+                  <div class="kpi-icon-wrap icon-alert">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                  <div class="kpi-title-meta">
+                    <span class="kpi-label">Stock-out</span>
+                    <span class="kpi-period">Inventory Thresholds</span>
+                  </div>
+                  <span class="kpi-growth-badge warning">Action Needed</span>
+                </div>
+                <div class="kpi-value-row">
+                  <span class="kpi-main-val text-warning" id="kpiCriticalStockVal">4 Critical Items</span>
+                  <span class="kpi-pill-tag tag-warning" id="kpiLowBufferVal">12 Low Buffer</span>
+                </div>
+                <div class="kpi-footer-note">
+                  <span>Automated PO dispatched to suppliers for restock</span>
+                </div>
+              </div>
+
+              <!-- KPI Card 3: Rent Overdue -->
+              <div class="dash-card kpi-item-card kpi-rent">
+                <div class="kpi-card-header">
+                  <div class="kpi-icon-wrap icon-rent">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </div>
+                  <div class="kpi-title-meta">
+                    <span class="kpi-label">Rent Overdue</span>
+                    <span class="kpi-period">Lease Receivables</span>
+                  </div>
+                  <span class="kpi-growth-badge neutral">2 Stores</span>
+                </div>
+                <div class="kpi-value-row">
+                  <span class="kpi-main-val text-alert" id="kpiRentOverdueVal">$14,500.00</span>
+                  <span class="kpi-pill-tag tag-grace">Notice Sent</span>
+                </div>
+                <div class="kpi-footer-note">
+                  <span>Automated grace period advisory dispatched</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Sales Trend Graph Card -->
+            <div class="dash-card sales-trend-card">
+              <div class="trend-card-top">
+                <div>
+                  <h4 class="trend-card-title">Sales Trend graph</h4>
+                  <div class="trend-value-wrap">
+                    <span class="trend-main-amount" id="trendMainAmount">$30,000</span>
+                    <span class="badge-growth">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="3">
+                        <polyline points="18 15 12 9 6 15" />
+                      </svg>
+                      +53.57%
+                    </span>
+                    <span class="trend-timeframe">Today vs 7-day baseline</span>
+                  </div>
+                </div>
+                <div class="trend-filter-pills">
+                  <span class="filter-pill active">Hourly</span>
+                  <span class="filter-pill">7 Days</span>
+                  <span class="filter-pill">30 Days</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Chart Section -->
+              <div class="chart-container">
+                <div class="chart-axis-label">HOURLY TRANSACTION VELOCITY</div>
+                <div class="chart-ticks">
+                  <span>10:00</span>
+                  <span>12:00</span>
+                  <span>14:00</span>
+                  <span>16:00</span>
+                  <span class="tick-active">18:00 (Peak)</span>
+                  <span>20:00</span>
+                  <span>22:00</span>
+                </div>
+
+                <div class="svg-chart-wrap">
+                  <svg viewBox="0 0 540 180" class="smooth-wave-chart" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="waveGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#5B3DF5" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#5B3DF5" stop-opacity="0.0" />
+                      </linearGradient>
+                      <filter id="glowCircle" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                      </filter>
+                    </defs>
+                    <!-- Wave Area Fill -->
+                    <path d="M 0 135 
+                             C 45 135, 75 45, 120 45 
+                             C 150 45, 175 130, 205 130 
+                             C 235 130, 260 75, 290 100 
+                             C 320 125, 345 55, 380 55 
+                             C 410 55, 435 135, 470 135 
+                             C 495 135, 520 120, 540 120 
+                             L 540 180 L 0 180 Z" fill="url(#waveGlow)" class="chart-wave-area" />
+
+                    <!-- Wave Line -->
+                    <path d="M 0 135 
+                             C 45 135, 75 45, 120 45 
+                             C 150 45, 175 130, 205 130 
+                             C 235 130, 260 75, 290 100 
+                             C 320 125, 345 55, 380 55 
+                             C 410 55, 435 135, 470 135 
+                             C 495 135, 520 120, 540 120" fill="none" stroke="#5B3DF5" stroke-width="3.5"
+                      stroke-linecap="round" class="chart-wave-line" />
+
+                    <!-- Peak Points -->
+                    <circle cx="120" cy="45" r="5" fill="#00D2B4" stroke="#FFFFFF" stroke-width="2"
+                      class="chart-dot-cyan" />
+                    <circle cx="380" cy="55" r="6" fill="#5B3DF5" stroke="#FFFFFF" stroke-width="2.5"
+                      filter="url(#glowCircle)" class="chart-peak-dot" />
+                    <circle cx="540" cy="120" r="4" fill="#5B3DF5" class="chart-dot-end" />
+                  </svg>
+
+                  <div class="chart-tooltip-box" style="left: 66%; top: 12%;">
+                    <div class="tooltip-date">18:00 Peak Rush</div>
+                    <div class="tooltip-amount" id="trendTooltipAmount">$30,000 / hr</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trend-footer-stats">
+                <div class="trend-sub-stat">
+                  <span class="stat-muted">Total Hourly Volume</span>
+                  <strong class="stat-highlight">1,420 Tx</strong>
+                </div>
+                <div class="trend-sub-stat">
+                  <span class="stat-muted">Avg Basket Value</span>
+                  <strong class="stat-highlight" id="trendAvgBasketVal">$84.20</strong>
+                </div>
+                <div class="trend-sub-stat">
+                  <span class="stat-muted">Velocity Status</span>
+                  <strong class="stat-highlight text-cyan">High Inflow</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. AGENTS CARDS SECTION -->
+        <div class="dashboard-section-block">
+          <div class="section-badge-header">
+            <h3 class="section-label-text">Agents cards</h3>
+          </div>
+
+          <div class="agents-cards-grid">
+            <!-- Agent 1: Inventory Agent -->
+            <div class="dash-card agent-module-card" onclick="MallApp.switchView('inventory')">
+              <div class="agent-card-header">
+                <div class="agent-icon-badge agent-inv">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                    <line x1="12" y1="22.08" x2="12" y2="12" />
+                  </svg>
+                </div>
+                <div class="agent-title-info">
+                  <h4 class="agent-card-name">Inventory</h4>
+                  <span class="agent-tagline">Autonomous SKU & Buffer Monitor</span>
+                </div>
+                <span class="agent-status-badge status-active">Active</span>
+              </div>
+              <div class="agent-body-metrics">
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">18,450</span>
+                  <span class="agent-metric-name">SKUs Monitored</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">94.2%</span>
+                  <span class="agent-metric-name">In-Stock Ratio</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">14</span>
+                  <span class="agent-metric-name">Buffer Alerts</span>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-cta-text">Open Inventory</span>
+                <span class="agent-arrow-icon">→</span>
+              </div>
+            </div>
+
+            <!-- Agent 2: Sales Agent -->
+            <div class="dash-card agent-module-card" onclick="MallApp.switchView('sales')">
+              <div class="agent-card-header">
+                <div class="agent-icon-badge agent-sales">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+                <div class="agent-title-info">
+                  <h4 class="agent-card-name">Sales</h4>
+                  <span class="agent-tagline">Live POS Stream & Revenue Engine</span>
+                </div>
+                <span class="agent-status-badge status-active">Active</span>
+              </div>
+              <div class="agent-body-metrics">
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num" id="salesAgentGrossVal">$148.2K</span>
+                  <span class="agent-metric-name">Gross Volume</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">342/hr</span>
+                  <span class="agent-metric-name">POS Velocity</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">99.8%</span>
+                  <span class="agent-metric-name">Gateway Health</span>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-cta-text">Manage Sales Feed</span>
+                <span class="agent-arrow-icon">→</span>
+              </div>
+            </div>
+
+            <!-- Agent 3: Tenants Agent -->
+            <div class="dash-card agent-module-card" onclick="MallApp.switchView('tenants')">
+              <div class="agent-card-header">
+                <div class="agent-icon-badge agent-tenants">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </div>
+                <div class="agent-title-info">
+                  <h4 class="agent-card-name">Tenants</h4>
+                  <span class="agent-tagline">Retail Stores & Lease Compliance</span>
+                </div>
+                <span class="agent-status-badge status-active">Active</span>
+              </div>
+              <div class="agent-body-metrics">
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">48</span>
+                  <span class="agent-metric-name">Stores Active</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">100%</span>
+                  <span class="agent-metric-name">Lease Occupancy</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">Zara / Apple</span>
+                  <span class="agent-metric-name">Top Footfall</span>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-cta-text">Store Directory</span>
+                <span class="agent-arrow-icon">→</span>
+              </div>
+            </div>
+
+            <!-- Agent 4: Staff Agent -->
+            <div class="dash-card agent-module-card" onclick="MallApp.switchView('staff')">
+              <div class="agent-card-header">
+                <div class="agent-icon-badge agent-staff">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <div class="agent-title-info">
+                  <h4 class="agent-card-name">Staff</h4>
+                  <span class="agent-tagline">Shift Coverage & Floor Auditors</span>
+                </div>
+                <span class="agent-status-badge status-active">Active</span>
+              </div>
+              <div class="agent-body-metrics">
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">24</span>
+                  <span class="agent-metric-name">On Active Shift</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">6</span>
+                  <span class="agent-metric-name">Floor Auditors</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">100%</span>
+                  <span class="agent-metric-name">Shift Coverage</span>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-cta-text">Inspect Shift Roster</span>
+                <span class="agent-arrow-icon">→</span>
+              </div>
+            </div>
+
+            <!-- Agent 5: Reorder Agent -->
+            <div class="dash-card agent-module-card" onclick="MallApp.switchView('reorder')">
+              <div class="agent-card-header">
+                <div class="agent-icon-badge agent-reorder">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                    <path d="M3 12a9 9 0 0 0 9 9 9 0 0 0 6.69-3" />
+                  </svg>
+                </div>
+                <div class="agent-title-info">
+                  <h4 class="agent-card-name">Reorder</h4>
+                  <span class="agent-tagline">Automated PO Procurement Engine</span>
+                </div>
+                <span class="agent-status-badge status-active">Active</span>
+              </div>
+              <div class="agent-body-metrics">
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">8 POs</span>
+                  <span class="agent-metric-name">Dispatched Transit</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">3 POs</span>
+                  <span class="agent-metric-name">Vendor Approvals</span>
+                </div>
+                <div class="agent-metric-pair">
+                  <span class="agent-metric-num">1.4d</span>
+                  <span class="agent-metric-name">Avg Lead Time</span>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-cta-text">Trigger PO Batch</span>
+                <span class="agent-arrow-icon">→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 2: MANAGE STOCKS (INVENTORY FEATURE) -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-inventory">
+        <!-- BULK ACTION BAR -->
+        <div class="inv-bulk-bar" id="invBulkBar" style="display: none;">
+          <div class="inv-bulk-left">
+            <span class="inv-bulk-badge" id="invBulkBadge">0</span>
+            <span class="inv-bulk-label" id="invBulkLabel">rows selected</span>
+          </div>
+          <div class="inv-bulk-actions">
+            <button class="inv-bulk-btn inv-bulk-restock" id="invBulkRestockBtn"
+              onclick="MallApp.bulkRestockSelected()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+              </svg>
+              <span id="invBulkRestockText">Restock selected (0)</span>
+            </button>
+            <button class="inv-bulk-btn inv-bulk-clear" onclick="MallApp.clearSelection()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Clear selection
+            </button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="table-filter-bar inv-filter-bar">
+            <div class="inv-filter-left">
+              <input type="text" id="inventorySearchInput" class="clean-search-input"
+                placeholder="Search by SKU, product name, or tenant store...">
+              <select id="invCategoryFilter" class="clean-select">
+                <option value="all">All Departments</option>
+                <option value="Fashion">Fashion & Apparel</option>
+                <option value="Electronics">Electronics & Tech</option>
+                <option value="Footwear">Footwear & Sports</option>
+                <option value="Cosmetics">Cosmetics & Beauty</option>
+                <option value="Dining">Dining & Consumables</option>
+              </select>
+            </div>
+            <div class="inv-filter-right">
+              <label class="inv-toggle-label" for="invLowStockToggle">
+                <input type="checkbox" id="invLowStockToggle" class="inv-toggle-input">
+                <span class="inv-toggle-track">
+                  <span class="inv-toggle-thumb"></span>
+                </span>
+                <span class="inv-toggle-text">Low stock only</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="clean-table inv-table">
+              <thead>
+                <tr>
+                  <th class="inv-th-check">
+                    <input type="checkbox" id="invSelectAll" class="inv-checkbox" title="Select all rows on page">
+                  </th>
+                  <th class="inv-th-sortable" data-col="name">
+                    Product Details <span class="inv-sort-icon" id="sort-icon-name">↕</span>
+                  </th>
+                  <th class="inv-th-sku">SKU Code</th>
+                  <th>Tenant Store</th>
+                  <th>Category</th>
+                  <th class="inv-th-sortable" data-col="stock">
+                    Stock Qty <span class="inv-sort-icon" id="sort-icon-stock">↕</span>
+                  </th>
+                  <th class="inv-th-sortable" data-col="minBuffer">
+                    Min Buffer (units) <span class="inv-sort-icon" id="sort-icon-minBuffer">↕</span>
+                  </th>
+                  <th class="inv-th-sortable" data-col="price">
+                    Unit Price <span class="inv-sort-icon" id="sort-icon-price">↕</span>
+                  </th>
+                  <th class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PAGINATION BAR -->
+          <div class="inv-pagination-bar" id="invPaginationBar">
+            <div class="inv-rows-per-page">
+              <label for="invRowsPerPage">Rows per page:</label>
+              <select id="invRowsPerPage" class="clean-select inv-rpp-select">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <div class="inv-page-info" id="invPageInfo">Showing 1 to 8 of 8 items</div>
+            <div class="inv-page-btns" id="invPageBtns">
+              <!-- Dynamically populated page buttons -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 3: REORDERING SYSTEM FEATURE -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-reorder">
+        <!-- REORDER METRICS STRIP -->
+        <div class="reorder-metrics-strip">
+          <div class="reorder-stat-card">
+            <span class="reorder-stat-label">Pending Approval Queue</span>
+            <div class="reorder-stat-val" id="reorderPendingCount">2 Orders</div>
+            <span class="reorder-stat-sub" style="color: #D97706;">Awaiting tenant manager approval</span>
+          </div>
+          <div class="reorder-stat-card">
+            <span class="reorder-stat-label">Pending PO Valuation</span>
+            <div class="reorder-stat-val" id="reorderPendingVal"></div>
+            <span class="reorder-stat-sub" style="color: #059669;">Ready for B2B supplier dispatch</span>
+          </div>
+          <div class="reorder-stat-card">
+            <span class="reorder-stat-label">Delivered This Cycle</span>
+            <div class="reorder-stat-val" id="reorderDeliveredCount">2 Completed</div>
+            <span class="reorder-stat-sub" style="color: #64748B;">Stock updated in inventory</span>
+          </div>
+          <div class="reorder-stat-card">
+            <span class="reorder-stat-label">On-Time Logistics Rate</span>
+            <div class="reorder-stat-val" style="color: var(--accent);">98.8%</div>
+            <span class="reorder-stat-sub" style="color: #059669;">Avg lead time: 2.4 days</span>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="table-filter-bar inv-filter-bar">
+            <div class="inv-filter-left">
+              <input type="text" id="reorderSearchInput" class="clean-search-input"
+                placeholder="Search POs by identifier, vendor, items, tenant, or reason..."
+                oninput="MallApp.renderPurchaseOrders()">
+              <select id="reorderStatusFilter" class="clean-select" onchange="MallApp.renderPurchaseOrders()">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="inv-filter-right">
+              <span class="reorder-queue-badge" id="reorderTotalBadge">4 Requisitions Tracked</span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="clean-table reorder-table">
+              <thead>
+                <tr>
+                  <th style="min-width: 120px;">PO Identifier</th>
+                  <th style="min-width: 180px;">Vendor / Supplier</th>
+                  <th style="min-width: 240px;">Requisition Items & Reason</th>
+                  <th style="min-width: 160px;">Target Tenant</th>
+                  <th style="min-width: 110px;">PO Total</th>
+                  <th style="min-width: 120px;">Status</th>
+                  <th class="text-right" style="min-width: 150px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="purchaseOrdersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 4: MANAGE SALES FEATURE -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-sales">
+        <!-- DATE RANGE SELECTOR (Right-aligned above content) -->
+        <div class="sales-date-toolbar">
+          <div class="sales-date-selector-wrap">
+            <div class="sales-date-btn-group" id="salesDateRangeGroup">
+              <button type="button" class="sales-date-btn active" data-range="today"
+                onclick="MallApp.setSalesDateRange('today')">Today</button>
+              <button type="button" class="sales-date-btn" data-range="7d" onclick="MallApp.setSalesDateRange('7d')">7
+                Days</button>
+              <button type="button" class="sales-date-btn" data-range="30d"
+                onclick="MallApp.setSalesDateRange('30d')">30 Days</button>
+              <button type="button" class="sales-date-btn" data-range="custom"
+                onclick="MallApp.setSalesDateRange('custom')">Custom</button>
+            </div>
+            <!-- Custom date pickers -->
+            <div class="sales-custom-date-box" id="salesCustomDateBox" style="display: none;">
+              <input type="date" id="salesDateStart" class="clean-date-input" value="2026-03-01">
+              <span>to</span>
+              <input type="date" id="salesDateEnd" class="clean-date-input" value="2026-03-24">
+              <button type="button" class="clean-btn" style="padding: 4px 10px; font-size: 0.76rem;"
+                onclick="MallApp.applyCustomDateRange()">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. BAR CHART ABOVE THE TABLE: "Revenue by Store" (Recharts style, responsive, tooltips, purple brand color) -->
+        <div class="dash-card sales-chart-card">
+          <div class="sales-chart-header">
+            <div>
+              <h3 class="sales-chart-title">Revenue by Store (Top 6 Stores)</h3>
+              <p class="sales-chart-subtitle">Aggregated retail POS turnover across active mall tenants (<span
+                  id="salesChartRangeLabel">Today</span>)</p>
+            </div>
+            <div class="sales-chart-legend-wrap">
+              <div class="sales-chart-legend">
+                <span class="legend-dot" style="background: var(--accent);"></span>
+                <span class="legend-text" id="salesChartLegendText">Gross Sales</span>
+              </div>
+              <div class="sales-total-badge">
+                <span>Total:</span>
+                <strong id="salesChartTotalRevenue">$148,920.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Responsive SVG Bar Chart with Tooltips -->
+          <div class="sales-chart-svg-container" id="salesBarChartContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- TABLE CARD -->
+        <div class="dash-card">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 10px 20px; border-bottom: 1px solid var(--border);">
+            <div style="font-size: 0.92rem; font-weight: 800; color: var(--text);">Top 6 Stores Performance</div>
+            <span class="info-dot-label"><span class="info-dot dot-accent"></span>Top 6 stores</span>
+          </div>
+          <div class="table-responsive">
+            <table class="clean-table sales-analytics-table">
+              <thead>
+                <tr>
+                  <th class="sales-th-sortable" data-col="rank" onclick="MallApp.sortSalesTable('rank')">
+                    Rank <span class="sales-sort-icon" id="sales-sort-rank">↕</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="name" onclick="MallApp.sortSalesTable('name')">
+                    Tenant Store <span class="sales-sort-icon" id="sales-sort-name">↕</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="unit" onclick="MallApp.sortSalesTable('unit')">
+                    Mall Location <span class="sales-sort-icon" id="sales-sort-unit">↕</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="unitsSold" onclick="MallApp.sortSalesTable('unitsSold')">
+                    Units Sold <span class="sales-sort-icon" id="sales-sort-unitsSold">↕</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="salesAmount" onclick="MallApp.sortSalesTable('salesAmount')">
+                    <span id="salesHeaderPeriodTitle">Today's Gross Sales</span> <span class="sales-sort-icon"
+                      id="sales-sort-salesAmount">↓</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="changePct" onclick="MallApp.sortSalesTable('changePct')"
+                    style="min-width: 140px;">
+                    7-Day Trend <span class="sales-sort-icon" id="sales-sort-changePct">↕</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="turnoverRate" onclick="MallApp.sortSalesTable('turnoverRate')"
+                    style="min-width: 170px;">
+                    Turnover Rate <span class="sales-sort-icon" id="sales-sort-turnoverRate">↕</span>
+                  </th>
+                  <th class="sales-th-sortable" data-col="posStatus" onclick="MallApp.sortSalesTable('posStatus')"
+                    style="min-width: 150px;">
+                    POS Status <span class="sales-sort-icon" id="sales-sort-posStatus">↕</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="salesLeaderboardBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 5: STAFF MANAGEMENT FEATURE -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-staff">
+        <div class="dash-card">
+          <div class="table-responsive">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Staff Name & ID</th>
+                  <th>Role</th>
+                  <th>Assigned Mall Zone</th>
+                  <th>Shift Status</th>
+                  <th>Active Audits</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 6: TENANT STORES FEATURE -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-tenants" style="padding-bottom: 96px;">
+        <!-- SUMMARY STRIP (4 COMPACT STAT CARDS) -->
+        <div class="tenant-summary-strip" id="tenantSummaryStrip">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- TOOLBAR (Search, Floor, Category, Status, Sort, Count & Clear link, Grid/List toggle) -->
+        <div class="tenant-toolbar" id="tenantToolbar">
+          <div class="tenant-toolbar-left">
+            <div class="tenant-search-wrap">
+              <svg class="tenant-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="tenantSearchInput" class="tenant-search-input"
+                placeholder="Search store, floor or manager..." autocomplete="off">
+            </div>
+            <div class="tenant-filters-group">
+              <select id="tenantFloorFilter" class="tenant-select-filter" aria-label="Filter by floor">
+                <option value="all">All floors</option>
+                <option value="Ground">Ground</option>
+                <option value="Floor 1">Floor 1</option>
+                <option value="Floor 2">Floor 2</option>
+              </select>
+              <select id="tenantCategoryFilter" class="tenant-select-filter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Cosmetics">Cosmetics</option>
+                <option value="Dining">Dining</option>
+              </select>
+              <select id="tenantStatusFilter" class="tenant-select-filter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="Active">Active</option>
+                <option value="Offline">Offline</option>
+                <option value="Lease Expiring">Lease expiring</option>
+              </select>
+              <select id="tenantSortFilter" class="tenant-select-filter" aria-label="Sort stores">
+                <option value="name-asc">Name A-Z</option>
+                <option value="sales-desc">Sales high-low</option>
+                <option value="stock-desc">Stock high-low</option>
+                <option value="lease-asc">Lease ending soonest</option>
+              </select>
+            </div>
+          </div>
+          <div class="tenant-toolbar-right">
+            <div class="tenant-filter-count-row">
+              <span class="tenant-showing-text" id="tenantShowingCount">Showing 48 of 48 stores</span>
+              <button type="button" id="tenantClearFiltersBtn" class="tenant-clear-filters-link" style="display: none;"
+                onclick="MallApp.clearTenantFilters()">Clear filters</button>
+            </div>
+            <div class="tenant-view-toggle" role="group" aria-label="View toggle">
+              <button type="button" id="tenantViewGridBtn" class="tenant-view-btn active" title="Grid View"
+                aria-label="Grid View" onclick="MallApp.setTenantViewMode('grid')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </button>
+              <button type="button" id="tenantViewListBtn" class="tenant-view-btn" title="List View"
+                aria-label="List View" onclick="MallApp.setTenantViewMode('list')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN CONTENT AREA: GRID VIEW OR LIST VIEW -->
+        <div id="tenantMainContainer">
+          <div class="tenant-grid-layout" id="tenantCardsGrid">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="tenant-list-layout table-responsive" id="tenantListContainer" style="display: none;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- PAGINATION BAR -->
+        <div class="tenant-pagination-bar" id="tenantPaginationBar">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 7: AI COPILOT FEATURE (M365 Copilot Style) -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-copilot">
+        <div class="copilot-m365-wrapper">
+          <!-- TOP HERO GREETING (Matches Reference Image) -->
+          <div class="copilot-m365-hero" id="copilotHeroSection">
+            <!-- 3D Multicolored Continuous Ribbon Copilot Emblem (Authentic M365 Copilot Style) -->
+            <div class="copilot-ribbon-logo-wrap">
+              <svg class="copilot-ribbon-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="copilotRibbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00A4EF" />
+                    <stop offset="40%" stop-color="#5B3DF5" />
+                    <stop offset="70%" stop-color="#0090B5" />
+                    <stop offset="100%" stop-color="#10B981" />
+                  </linearGradient>
+                  <linearGradient id="copilotRibbonGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFB900" />
+                    <stop offset="35%" stop-color="#F25022" />
+                    <stop offset="70%" stop-color="#D946EF" />
+                    <stop offset="100%" stop-color="#5B3DF5" />
+                  </linearGradient>
+                  <linearGradient id="copilotRibbonOverlap" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0F172A" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#5B3DF5" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <!-- Ribbon Loop Left/Top -->
+                <path
+                  d="M34 65C23 65 15 57 15 45C15 32 23 21 37 21C48 21 57 28 62 36L74 24C65 14 52 9 37 9C17 9 3 24 3 45C3 64 16 78 34 78C46 78 57 71 64 62L52 51C47 60 41 65 34 65Z"
+                  fill="url(#copilotRibbonGrad1)" class="copilot-ribbon-left" />
+                <!-- Ribbon Loop Right/Bottom -->
+                <path
+                  d="M66 35C77 35 85 43 85 55C85 68 77 79 63 79C52 79 43 72 38 64L26 76C35 86 48 91 63 91C83 91 97 76 97 55C97 36 84 22 66 22C54 22 43 29 36 38L48 49C53 40 59 35 66 35Z"
+                  fill="url(#copilotRibbonGrad2)" class="copilot-ribbon-right" />
+                <!-- Center Twisted Knot Shading -->
+                <path d="M48 49L62 36C57 28 48 21 37 21C34 21 31 22 28 23L40 37C43 40 46 44 48 49Z"
+                  fill="url(#copilotRibbonOverlap)" opacity="0.9" class="copilot-ribbon-center" />
+              </svg>
+            </div>
+
+            <h1 class="copilot-m365-title">MallMatrix AI</h1>
+            <p class="copilot-m365-subtitle">How can I help you today?</p>
+          </div>
+
+          <!-- PROMPT INPUT CONTAINER (Matches Reference Image) -->
+          <div class="copilot-input-container">
+            <form id="copilotChatForm" class="copilot-m365-form">
+              <div class="copilot-input-inner">
+                <textarea id="copilotInput" class="copilot-textarea" rows="1"
+                  placeholder="Use everyday words to describe what your agent should do..."
+                  aria-label="Ask Copilot"></textarea>
+
+                <div class="copilot-toolbar-row">
+                  <div class="toolbar-left-group">
+                    <button type="button" class="copilot-tool-btn" id="copilotAddBtn" title="Add data source"
+                      onclick="MallApp.runLiveOrchestratorAudit('Select local file, inventory catalog, or tenant CSV to attach', 'info')">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                      </svg>
+                    </button>
+                    <button type="button" class="copilot-tool-btn" id="copilotImgBtn" title="Attach image"
+                      onclick="MallApp.showToast('Image recognition: upload product label or receipt', 'info')">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <polyline points="21 15 16 10 5 21" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="toolbar-right-group">
+                    <button type="button" class="copilot-tool-btn mic-btn" id="copilotMicBtn" title="Voice dictation"
+                      onclick="MallApp.showToast('Voice listening active: speak query...', 'info')">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="23" />
+                        <line x1="8" y1="23" x2="16" y2="23" />
+                      </svg>
+                    </button>
+                    <button type="submit" class="copilot-send-pill-btn" id="copilotSendBtn" aria-label="Send query">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3 SUGGESTION PROMPT CARDS (MallMatrix v2 Multi-Tenant Telemetry Prompts) -->
+          <div class="copilot-prompt-cards-grid" id="copilotCardsGrid">
+            <!-- Card 1: Negative Stock Errors & Blocked POs -->
+            <div class="copilot-action-card"
+              onclick="MallApp.askCopilotDirect('Which SKUs have negative stock errors, and did reordering block them?')">
+              <div class="action-card-sparkle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z" />
+                  <path d="M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
+                </svg>
+              </div>
+              <div class="action-card-content">
+                <h3 class="action-card-title">Which SKUs have negative stock errors, and did reordering block them?</h3>
+                <p class="action-card-desc">Audit negative stock anomalies and auto-blocked purchase orders for the active mall</p>
+              </div>
+            </div>
+
+            <!-- Card 2: Pending Finance Approval & Supplier Credit Holds -->
+            <div class="copilot-action-card"
+              onclick="MallApp.askCopilotDirect('Which purchase orders are pending finance approval or on supplier credit hold?')">
+              <div class="action-card-sparkle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z" />
+                  <path d="M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
+                </svg>
+              </div>
+              <div class="action-card-content">
+                <h3 class="action-card-title">Which purchase orders are pending finance approval or on supplier credit hold?</h3>
+                <p class="action-card-desc">Inspect high-value approval bottlenecks and overdue supplier SLA holds</p>
+              </div>
+            </div>
+
+            <!-- Card 3: 62-Day Net Sales & Negative Net Sales Days -->
+            <div class="copilot-action-card"
+              onclick="MallApp.askCopilotDirect('What is total 62-day net collected sales, and which days had negative net sales?')">
+              <div class="action-card-sparkle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z" />
+                  <path d="M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
+                </svg>
+              </div>
+              <div class="action-card-content">
+                <h3 class="action-card-title">What is total 62-day net collected sales, and which days had negative net sales?</h3>
+                <p class="action-card-desc">Review cumulative store revenue, tender gaps, and return-heavy negative days</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONVERSATION STREAM (When user enters query) -->
+          <div class="copilot-thread-stream" id="copilotChatMessages">
+            <!-- Messages append here dynamically -->
+          </div>
+
+          <!-- RESET / NEW TOPIC BUTTON -->
+          <div class="copilot-thread-footer" id="copilotThreadFooter" style="display: none;">
+            <button type="button" class="btn-new-topic" onclick="MallApp.resetCopilotChat()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>New Topic</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 8: EXPORT CENTER FEATURE -->
+      <!-- ======================================================= -->
+      <div class="view-panel" id="view-export">
+        <div class="export-center-wrapper">
+          <!-- TOP HERO ACTIONS BANNER -->
+          <div class="export-hero-banner">
+            <div class="export-hero-actions"
+              style="margin-left: auto; width: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap;">
+              <button type="button" class="btn-export-full-report" onclick="MallApp.exportFullReportPDF()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>Full Report (PDF)</span>
+              </button>
+              <button type="button" class="btn-export-everything" onclick="MallApp.exportEverythingExcel()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Export Everything (Excel)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- EXPORT TOOLBAR: DATE RANGE SELECTOR & SETTINGS -->
+          <div class="export-toolbar-card">
+            <div class="export-toolbar-left">
+              <span class="export-filter-label">Export Date Range</span>
+              <div class="export-date-btn-group" id="exportCenterDateGroup">
+                <button type="button" class="export-date-btn active" data-range="today"
+                  onclick="MallApp.setExportDateRange('today')">Today</button>
+                <button type="button" class="export-date-btn" data-range="7d"
+                  onclick="MallApp.setExportDateRange('7d')">7 Days</button>
+                <button type="button" class="export-date-btn" data-range="30d"
+                  onclick="MallApp.setExportDateRange('30d')">30 Days</button>
+                <button type="button" class="export-date-btn" data-range="custom"
+                  onclick="MallApp.setExportDateRange('custom')">Custom</button>
+              </div>
+              <div class="sales-custom-date-box" id="exportCenterCustomDates" style="display: none;">
+                <input type="date" id="exportDateStart" class="clean-date-input" value="2026-03-01">
+                <span>to</span>
+                <input type="date" id="exportDateEnd" class="clean-date-input" value="2026-03-24">
+                <button type="button" class="clean-btn" style="padding: 4px 10px; font-size: 0.76rem;"
+                  onclick="MallApp.applyExportCustomDateRange()">Apply</button>
+              </div>
+            </div>
+            <div class="export-toolbar-right">
+              <label class="export-toggle-label" title="Add a totals summary row to Sales and PO exports">
+                <input type="checkbox" id="exportIncludeTotalsSwitch" class="export-toggle-input"
+                  onchange="MallApp.toggleTotalsSetting(this.checked)">
+                <span class="export-toggle-switch"></span>
+                <span class="export-toggle-text">Include summary row (totals)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- DATASETS GRID (5 CARDS) -->
+          <div class="export-dataset-grid" id="exportDatasetsGrid">
+            <!-- Rendered dynamically by MallApp.renderExportCenter() -->
+          </div>
+
+          <!-- EXPORT HISTORY SECTION -->
+          <div class="export-history-box">
+            <div class="export-history-header">
+              <div class="export-history-title-wrap">
+                <h3>Export History</h3>
+                <p>Recent report and data snapshot downloads stored in your browser session</p>
+              </div>
+              <button type="button" class="btn-clear-history" onclick="MallApp.handleClearExportHistory()">
+                Clear history
+              </button>
+            </div>
+            <div id="exportHistoryContainer">
+              <!-- Rendered dynamically by MallApp.renderExportCenter() -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 9: MY PROFILE ==================== -->
+      <div class="view-panel" id="view-profile">
+        <!-- Rendered dynamically by MallApp.renderProfileView() -->
+      </div>
+
+      <!-- FIXED AI COPILOT ACTION BUTTON (Fixed in bottom right corner of screen on Dashboard) -->
+      <button class="floating-copilot-pill" id="floatingCopilotBtn" onclick="MallApp.switchView('copilot')"
+        title="Consult MallMatrix AI Copilot">
+        <span class="copilot-glow-ring"></span>
+        <span class="copilot-sparkle-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z" />
+            <path d="M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
+          </svg>
+        </span>
+        <span class="copilot-floating-text">AI Copilot</span>
+      </button>
+
+    </main>
+
+    <!-- CREATE ORDER / ADD SKU MODAL -->
+    <div class="modal-backdrop" id="newProductModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Create New Order / Product</h3>
+          <button class="modal-close-btn" id="closeProductModalBtn">&times;</button>
+        </div>
+        <form id="newProductForm" class="modal-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prodName">Product / Order Title <span style="color:#DC2626;">*</span></label>
+              <input type="text" id="prodName" required placeholder="e.g. Wireless Audio Headset">
+              <div class="field-error-text" id="prodNameError"></div>
+            </div>
+            <div class="form-group">
+              <label for="prodSKU">SKU Identifier <span style="color:#DC2626;">*</span></label>
+              <input type="text" id="prodSKU" required placeholder="e.g. SKU-AUD-108">
+              <div class="field-error-text" id="prodSKUError"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prodTenant">Target Tenant Store <span style="color:#DC2626;">*</span></label>
+              <select id="prodTenant" required>
+                <option value="Zara Flagship">Zara Flagship (#204)</option>
+                <option value="Apple Store">Apple Store (#101)</option>
+                <option value="Nike Experience">Nike Experience (#112)</option>
+                <option value="Sephora Luxury">Sephora Luxury (#108)</option>
+                <option value="H&M Retail">H&M Retail (#201)</option>
+                <option value="Starbucks Reserve">Starbucks Reserve (#G-05)</option>
+              </select>
+              <div class="field-error-text" id="prodTenantError"></div>
+            </div>
+            <div class="form-group">
+              <label for="prodCategory">Department <span style="color:#DC2626;">*</span></label>
+              <select id="prodCategory" required>
+                <option value="Electronics">Electronics & Tech</option>
+                <option value="Fashion">Fashion & Apparel</option>
+                <option value="Footwear">Footwear & Sports</option>
+                <option value="Cosmetics">Cosmetics & Beauty</option>
+                <option value="Dining">Dining & Consumables</option>
+              </select>
+              <div class="field-error-text" id="prodCategoryError"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prodQty">Quantity <span style="color:#DC2626;">*</span></label>
+              <input type="number" id="prodQty" min="1" required placeholder="50">
+              <div class="field-error-text" id="prodQtyError"></div>
+            </div>
+            <div class="form-group">
+              <label for="prodMinBuffer">Safety Buffer <span style="color:#DC2626;">*</span></label>
+              <input type="number" id="prodMinBuffer" min="1" required placeholder="15">
+              <div class="field-error-text" id="prodMinBufferError"></div>
+            </div>
+            <div class="form-group">
+              <label for="prodPrice">Unit Price (<span class="currency-symbol">$</span>) <span
+                  style="color:#DC2626;">*</span></label>
+              <input type="number" id="prodPrice" step="0.01" min="0.01" required placeholder="120.00">
+              <div class="field-error-text" id="prodPriceError"></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="clean-btn" id="cancelProductModalBtn">Cancel</button>
+            <button type="submit" class="btn-create-order" id="submitProductBtn" disabled
+              style="opacity: 0.5; cursor: not-allowed;">Submit Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- RESTOCK SIDE DRAWER -->
+    <div class="inv-drawer-backdrop" id="invDrawerBackdrop" onclick="MallApp.closeRestockDrawer()" aria-hidden="true">
+    </div>
+    <aside class="inv-restock-drawer transform transition ease-in-out duration-300" id="invRestockDrawer" role="dialog"
+      aria-modal="true" aria-labelledby="invDrawerTitle" aria-hidden="true" tabindex="-1">
+      <div class="inv-drawer-header">
+        <div>
+          <span class="inv-drawer-kicker">INVENTORY REPLENISHMENT</span>
+          <h3 class="inv-drawer-title" id="invDrawerTitle">Restock Product</h3>
+          <p class="inv-drawer-sku" id="invDrawerSku">SKU-XXX-000</p>
+        </div>
+        <button class="inv-drawer-close" onclick="MallApp.closeRestockDrawer()" aria-label="Close restock drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="inv-drawer-body">
+        <!-- PRODUCT SUMMARY CARD -->
+        <div class="inv-drawer-summary-card">
+          <div class="inv-drawer-summary-main">
+            <div>
+              <h4 class="inv-drawer-prod-name" id="invDrawerProdName">Product Name</h4>
+              <div class="inv-drawer-sub-meta">
+                <span class="inv-drawer-sku-badge" id="invDrawerSkuBadge">SKU-000</span>
+                <span class="inv-drawer-tenant-name" id="invDrawerTenant">Tenant Store</span>
+              </div>
+            </div>
+            <div id="invDrawerStatusPill"></div>
+          </div>
+
+          <div class="inv-drawer-stat-row">
+            <div class="inv-drawer-stat">
+              <span class="inv-drawer-stat-label">Current Stock</span>
+              <span class="inv-drawer-stat-val" id="invDrawerCurrentStock">0</span>
+            </div>
+            <div class="inv-drawer-stat">
+              <span class="inv-drawer-stat-label">Min Buffer</span>
+              <span class="inv-drawer-stat-val" id="invDrawerMinBuffer">0</span>
+            </div>
+            <div class="inv-drawer-stat">
+              <span class="inv-drawer-stat-label">Unit Price</span>
+              <span class="inv-drawer-stat-val" id="invDrawerUnitPrice">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- REORDER QUANTITY INPUT WITH +/- STEPPERS -->
+        <div class="inv-drawer-field">
+          <div class="inv-drawer-field-header">
+            <label class="inv-drawer-label" for="invDrawerQty">Reorder Quantity</label>
+            <span class="inv-drawer-calc-badge" id="invDrawerFormulaBadge">Suggested: min buffer × 3 - current
+              stock</span>
+          </div>
+          <div class="inv-stepper-wrap">
+            <button type="button" class="inv-stepper-btn" onclick="MallApp.adjustRestockQty(-1)"
+              aria-label="Decrease quantity">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+            <input type="number" id="invDrawerQty" class="inv-stepper-input" min="1" value="25"
+              aria-label="Reorder quantity">
+            <button type="button" class="inv-stepper-btn" onclick="MallApp.adjustRestockQty(1)"
+              aria-label="Increase quantity">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
+          <span class="inv-drawer-hint" id="invDrawerSuggestedNote">Auto-calculated using safety buffer target</span>
+        </div>
+
+        <!-- VENDOR DROPDOWN & LEAD TIME -->
+        <div class="inv-drawer-field">
+          <label class="inv-drawer-label" for="invDrawerVendor">Vendor / Supplier</label>
+          <select id="invDrawerVendor" class="clean-select inv-drawer-select" onchange="MallApp.onDrawerVendorChange()">
+            <option value="Inditex Global Logistics" data-lead="3">Inditex Global Logistics (Express Freight)</option>
+            <option value="Apple Retail Supply Ops" data-lead="2">Apple Retail Supply Ops (Direct Air)</option>
+            <option value="Nike Distribution Hub" data-lead="4">Nike Distribution Hub (Regional Hub)</option>
+            <option value="LVMH Luxury Supply" data-lead="3">LVMH Luxury Supply (Secure Transit)</option>
+            <option value="H&M Supply Chain Services" data-lead="3">H&M Supply Chain Services (Standard Road)</option>
+            <option value="Starbucks Supply Chain EMEA" data-lead="2">Starbucks Supply Chain EMEA (Cold Chain)</option>
+            <option value="MallMatrix Express Delivery" data-lead="1">MallMatrix Express Delivery (Priority Intra-Mall)
+            </option>
+            <option value="Global Consolidated Freight" data-lead="5">Global Consolidated Freight (Bulk Freight)
+            </option>
+          </select>
+        </div>
+
+        <div class="inv-drawer-meta-row">
+          <div class="inv-drawer-meta-item">
+            <span class="inv-drawer-meta-label">Expected Lead Time</span>
+            <div class="inv-drawer-lead-badge" id="invDrawerLeadTime">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span id="invDrawerLeadDays">3 business days</span>
+            </div>
+          </div>
+          <div class="inv-drawer-meta-item">
+            <span class="inv-drawer-meta-label">Requisition Type</span>
+            <div class="inv-drawer-lead-badge" style="background:#F1F5F9; color:#475569;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+              <span>Automated B2B PO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ESTIMATED TOTAL COST CARD -->
+        <div class="inv-drawer-cost-card">
+          <div class="inv-drawer-cost-row">
+            <div class="inv-drawer-cost-detail">
+              <span>Estimated Total Cost</span>
+              <span class="inv-drawer-calc-formula" id="invDrawerCalcFormula">0 units × $0.00</span>
+            </div>
+            <strong class="inv-drawer-total-cost" id="invDrawerCostVal">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAWER FOOTER WITH CANCEL & CREATE PO BUTTONS -->
+      <div class="inv-drawer-footer">
+        <button type="button" class="inv-drawer-btn-cancel" onclick="MallApp.closeRestockDrawer()">
+          Cancel
+        </button>
+        <button type="button" class="inv-drawer-btn-create" id="invDrawerSubmitBtn"
+          onclick="MallApp.createPOFromDrawer()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <line x1="9" y1="15" x2="15" y2="15" />
+          </svg>
+          Create PO
+        </button>
+      </div>
+    </aside>
+
+    <!-- 1. BATCH REORDER CONFIRMATION MODAL -->
+    <div class="modal-backdrop" id="batchReorderModal"
+      onclick="if(event.target === this) MallApp.closeBatchReorderModal()">
+      <div class="modal-box batch-reorder-modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="batchReorderTitle">Confirm Batch Reorder</h3>
+            <p class="modal-desc" style="font-size: 0.8rem; color: #64748B; margin: 2px 0 0 0;">Automated replenishment
+              for all SKUs currently below safety stock buffer thresholds.</p>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="MallApp.closeBatchReorderModal()"
+            aria-label="Close batch reorder modal">&times;</button>
+        </div>
+
+        <div class="modal-body" id="batchReorderModalBody" style="margin-top: 14px;">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="modal-footer"
+          style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #E2E8F0;">
+          <button type="button" class="clean-btn btn-secondary"
+            onclick="MallApp.closeBatchReorderModal()">Cancel</button>
+          <button type="button" class="btn-primary-reorder" id="btnConfirmBatchReorder"
+            onclick="MallApp.confirmBatchReorder()">
+            Confirm & Create POs
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. REJECT PO REASON MODAL -->
+    <div class="modal-backdrop" id="poRejectModal" onclick="if(event.target === this) MallApp.closeRejectModal()">
+      <div class="modal-box po-reject-modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="rejectModalTitle">Reject Purchase Order</h3>
+            <p class="modal-desc" style="font-size: 0.8rem; color: #64748B; margin: 2px 0 0 0;">Provide a mandatory
+              reason for rejecting this PO for procurement compliance.</p>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="MallApp.closeRejectModal()"
+            aria-label="Close reject modal">&times;</button>
+        </div>
+
+        <div class="modal-body" style="margin-top: 14px;">
+          <div class="po-reject-summary-card" id="rejectModalSummary">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="form-group" style="margin-top: 14px;">
+            <label class="form-label" for="rejectModalComment"
+              style="display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 6px;">
+              Rejection Reason <span style="color: #DC2626;">*</span>
+            </label>
+            <textarea id="rejectModalComment" class="clean-textarea" rows="3"
+              placeholder="Enter reason (e.g. price mismatch, budget freeze, duplicate order)..." required
+              style="width: 100%; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 10px; font-family: inherit; font-size: 0.84rem; resize: vertical; outline: none;"></textarea>
+            <div id="rejectModalError" class="reject-error-text" style="display: none;">A rejection reason is required
+              before confirming.</div>
+          </div>
+        </div>
+
+        <div class="modal-footer"
+          style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #E2E8F0;">
+          <button type="button" class="clean-btn btn-secondary" onclick="MallApp.closeRejectModal()">Cancel</button>
+          <button type="button" class="btn-danger-action" onclick="MallApp.confirmRejectPO()"
+            style="padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; border: none;">Confirm
+            Rejection</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SYSTEM & EXPORT SETTINGS MODAL -->
+    <div class="modal-backdrop" id="settingsModal" onclick="if(event.target === this) MallApp.closeSettingsModal()">
+      <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 480px;">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">MallMatrix System & Export Settings</h3>
+            <p class="modal-desc" style="font-size: 0.8rem; color: #64748B; margin: 2px 0 0 0;">Platform preferences,
+              report configuration, and POS sync parameters.</p>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="MallApp.closeSettingsModal()"
+            aria-label="Close settings">&times;</button>
+        </div>
+        <div class="modal-body" style="padding-top: 14px; display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label
+              style="font-weight: 700; font-size: 0.84rem; color: #1E293B; margin-bottom: 8px; display: block;">Display
+              Currency</label>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" id="currencyBtnUSD" class="clean-btn" onclick="MallApp.setCurrency('USD')"
+                style="flex: 1; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 6px; font-weight: 700; font-size: 0.84rem; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: var(--accent);">
+                <span>USD ($)</span>
+                <span id="currencyCheckUSD" style="font-weight: 800;">✓</span>
+              </button>
+              <button type="button" id="currencyBtnINR" class="clean-btn" onclick="MallApp.setCurrency('INR')"
+                style="flex: 1; padding: 10px 14px; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; font-weight: 700; font-size: 0.84rem; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: var(--text-muted);">
+                <span>INR (₹ Lakh/Cr)</span>
+                <span id="currencyCheckINR" style="font-weight: 800; display: none;">✓</span>
+              </button>
+            </div>
+            <div style="font-size: 0.74rem; color: #64748B; margin-top: 5px;">When INR is selected, all prices and
+              valuations are formatted with ₹ and Indian numbering (lakh/crore).</div>
+          </div>
+
+          <div>
+            <label
+              style="font-weight: 700; font-size: 0.84rem; color: #1E293B; margin-bottom: 8px; display: block;">Report &
+              Data Export Options</label>
+            <label class="export-toggle-label"
+              style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 10px; cursor: pointer;">
+              <div>
+                <div style="font-weight: 700; font-size: 0.84rem; color: #1E293B;">Include summary row (totals)</div>
+                <div style="font-size: 0.75rem; color: #64748B; margin-top: 2px;">Appends computed totals for units and
+                  values to Sales & PO exports</div>
+              </div>
+              <input type="checkbox" id="settingsModalTotalsSwitch" class="export-toggle-input"
+                onchange="MallApp.toggleTotalsSetting(this.checked)">
+              <span class="export-toggle-switch"></span>
+            </label>
+          </div>
+          <div>
+            <label
+              style="font-weight: 700; font-size: 0.84rem; color: #1E293B; margin-bottom: 6px; display: block;">Platform
+              Telemetry</label>
+            <div class="settings-telemetry-box">
+              <strong>48 Mall Tenants Active:</strong> Real-time POS telemetry stream connected.
+              Autonomous buffer triggers online.
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer"
+          style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #E2E8F0;">
+          <button type="button" class="btn-primary-reorder" onclick="MallApp.closeSettingsModal()"
+            style="padding: 9px 18px;">
+            Save & Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.5 CSV / EXCEL UPLOAD MODAL -->
+    <div class="modal-backdrop" id="csvUploadModal" onclick="if(event.target === this) MallApp.closeUploadModal()">
+      <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 500px;">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Upload Dataset (CSV / Excel)</h3>
+            <p class="modal-desc" style="font-size: 0.8rem; color: #64748B; margin: 2px 0 0 0;" id="uploadModalTargetMall">
+              Target Mall: MALL-001
+            </p>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="MallApp.closeUploadModal()" aria-label="Close upload modal">&times;</button>
+        </div>
+        <form onsubmit="MallApp.submitDatasetUpload(event)" style="display: flex; flex-direction: column; gap: 14px; padding-top: 14px;">
+          <div>
+            <label for="uploadDatasetSelect" style="font-weight: 700; font-size: 0.84rem; display: block; margin-bottom: 6px;">Select Dataset</label>
+            <select id="uploadDatasetSelect" class="form-select" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text);">
+              <option value="inventory">Inventory (inventory_v2)</option>
+              <option value="reordering">Reordering &amp; POs (reordering_v2)</option>
+              <option value="sales">Daily Sales (sales_daily_v2)</option>
+              <option value="dashboard_kpis">Dashboard KPIs (dashboard_kpis_v2)</option>
+            </select>
+          </div>
+          <div>
+            <label for="uploadDatasetFile" style="font-weight: 700; font-size: 0.84rem; display: block; margin-bottom: 6px;">Choose File (.csv, .xlsx, .xls)</label>
+            <input type="file" id="uploadDatasetFile" accept=".csv,.xlsx,.xls" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px dashed var(--border); background: var(--surface); color: var(--text);">
+          </div>
+          <div id="uploadDatasetStatus" style="font-size: 0.82rem; min-height: 20px; color: var(--text-muted);"></div>
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; border-top: 1px solid var(--border); padding-top: 12px;">
+            <button type="button" class="btn-ghost-cancel" onclick="MallApp.closeUploadModal()" style="padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: transparent; cursor: pointer; color: var(--text);">Cancel</button>
+            <button type="submit" class="btn-primary-action" id="uploadSubmitBtn" style="padding: 8px 16px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; border: none; cursor: pointer;">Upload Dataset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 5. GLOBAL COMMAND PALETTE (CTRL/CMD+K) -->
+    <div class="cmd-palette-backdrop" id="commandPaletteModal"
+      onclick="if(event.target === this) MallApp.closeCommandPalette()">
+      <div class="cmd-palette-card" onclick="event.stopPropagation()">
+        <div class="cmd-palette-search-row">
+          <svg class="cmd-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="commandPaletteInput" class="cmd-palette-input"
+            placeholder="Type a SKU, store, PO ID, staff, or command..." autocomplete="off">
+          <kbd class="cmd-esc-badge" onclick="MallApp.closeCommandPalette()">ESC</kbd>
+        </div>
+        <div class="cmd-palette-body" id="commandPaletteResults">
+          <!-- Rendered dynamically -->
+        </div>
+        <div class="cmd-palette-footer">
+          <div class="cmd-footer-keys">
+            <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+            <span><kbd>↵</kbd> Select</span>
+            <span><kbd>ESC</kbd> Close</span>
+          </div>
+          <span class="cmd-footer-brand">MallMatrix Telemetry Search</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PO DETAIL SLIDE-OVER DRAWER -->
+    <div class="inv-drawer-backdrop" id="poDrawerBackdrop" onclick="MallApp.closePODetailDrawer()" aria-hidden="true">
+    </div>
+    <aside class="inv-restock-drawer po-detail-drawer" id="poDetailDrawer" role="dialog" aria-modal="true"
+      aria-labelledby="poDrawerTitle" aria-hidden="true" tabindex="-1">
+      <div class="inv-drawer-header po-drawer-header">
+        <div class="po-drawer-title-group">
+          <div class="po-drawer-id-line">
+            <h3 class="inv-drawer-title" id="poDrawerTitle">PO-0000</h3>
+            <div id="poDrawerStatusBadge"></div>
+          </div>
+          <span class="po-drawer-subtitle" id="poDrawerTenant">Tenant Store</span>
+        </div>
+        <button type="button" class="inv-drawer-close" onclick="MallApp.closePODetailDrawer()"
+          aria-label="Close PO details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="inv-drawer-body po-drawer-body" id="poDrawerBody">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="inv-drawer-footer po-drawer-footer" id="poDrawerFooter">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+
+    <!-- 4. TENANT STORE DETAIL SLIDE-OVER DRAWER -->
+    <div class="inv-drawer-backdrop" id="tenantDrawerBackdrop" onclick="MallApp.closeTenantDrawer()" aria-hidden="true">
+    </div>
+    <aside class="inv-restock-drawer tenant-detail-drawer" id="tenantDetailDrawer" role="dialog" aria-modal="true"
+      aria-labelledby="tenantDrawerTitle" aria-hidden="true" tabindex="-1">
+      <div class="inv-drawer-header po-drawer-header">
+        <div class="po-drawer-title-group">
+          <div class="po-drawer-id-line">
+            <h3 class="inv-drawer-title" id="tenantDrawerTitle">Store Name</h3>
+            <div id="tenantDrawerStatusBadge"></div>
+          </div>
+          <span class="po-drawer-subtitle" id="tenantDrawerLocation">Location</span>
+        </div>
+        <button type="button" class="inv-drawer-close" onclick="MallApp.closeTenantDrawer()"
+          aria-label="Close store details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="inv-drawer-body tenant-drawer-body" id="tenantDrawerBody">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="inv-drawer-footer tenant-drawer-footer" id="tenantDrawerFooter">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+
+    <!-- 5. ONBOARD TENANT MODAL -->
+    <div class="modal-backdrop" id="onboardTenantModal"
+      onclick="if(event.target === this) MallApp.closeOnboardTenantModal()" role="dialog" aria-modal="true"
+      aria-labelledby="onboardTenantTitle" aria-hidden="true">
+      <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 580px;">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="onboardTenantTitle">Onboard New Retail Tenant</h3>
+            <p class="modal-desc" style="font-size: 0.8rem; color: var(--text-muted); margin: 2px 0 0 0;">
+              Register a new tenant store, assign floor location, and configure initial lease agreement.
+            </p>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="MallApp.closeOnboardTenantModal()"
+            aria-label="Close modal">&times;</button>
+        </div>
+
+        <form id="onboardTenantForm" class="modal-form" novalidate onsubmit="MallApp.submitOnboardTenant(event)">
+          <div class="form-row">
+            <div class="form-group" style="flex: 1.4;">
+              <label for="onboardStoreName">Store Name <span style="color: var(--danger);">*</span></label>
+              <input type="text" id="onboardStoreName" placeholder="e.g. Lacoste Heritage" required autocomplete="off">
+              <div class="field-error-text" id="onboardStoreNameError"></div>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardCategory">Category <span style="color: var(--danger);">*</span></label>
+              <select id="onboardCategory" required>
+                <option value="Fashion">Fashion & Apparel</option>
+                <option value="Electronics">Consumer Electronics</option>
+                <option value="Footwear">Footwear & Sports</option>
+                <option value="Cosmetics">Cosmetics & Fragrances</option>
+                <option value="Dining">Dining & Specialty Food</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardFloor">Floor Location <span style="color: var(--danger);">*</span></label>
+              <select id="onboardFloor" required>
+                <option value="Ground">Ground Floor</option>
+                <option value="Floor 1" selected>Floor 1</option>
+                <option value="Floor 2">Floor 2</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardUnit">Unit Number / Zone <span style="color: var(--danger);">*</span></label>
+              <input type="text" id="onboardUnit" placeholder="e.g. #125, Central Atrium" required autocomplete="off">
+              <div class="field-error-text" id="onboardUnitError"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardManager">Store Manager <span style="color: var(--danger);">*</span></label>
+              <input type="text" id="onboardManager" placeholder="e.g. Sarah Connor" required autocomplete="off">
+              <div class="field-error-text" id="onboardManagerError"></div>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardPhone">Contact Phone <span style="color: var(--danger);">*</span></label>
+              <input type="tel" id="onboardPhone" placeholder="+1 (555) 234-5678" required autocomplete="off">
+              <div class="field-error-text" id="onboardPhoneError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="onboardEmail">Manager Email <span style="color: var(--danger);">*</span></label>
+            <input type="email" id="onboardEmail" placeholder="manager@store-mall.com" required autocomplete="off">
+            <div class="field-error-text" id="onboardEmailError"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardLeaseStart">Lease Start Date <span style="color: var(--danger);">*</span></label>
+              <input type="date" id="onboardLeaseStart" required>
+              <div class="field-error-text" id="onboardLeaseStartError"></div>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="onboardLeaseEnd">Lease End Date <span style="color: var(--danger);">*</span></label>
+              <input type="date" id="onboardLeaseEnd" required>
+              <div class="field-error-text" id="onboardLeaseEndError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="onboardMonthlyRent">Monthly Base Rent (USD) <span style="color: var(--danger);">*</span></label>
+            <input type="number" id="onboardMonthlyRent" min="100" step="50" placeholder="e.g. 7500" required>
+            <div class="field-error-text" id="onboardMonthlyRentError"></div>
+          </div>
+
+          <div class="modal-footer"
+            style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <button type="button" class="clean-btn" onclick="MallApp.closeOnboardTenantModal()">Cancel</button>
+            <button type="submit" class="btn-create-order" id="onboardSubmitBtn" disabled
+              style="opacity: 0.5; cursor: not-allowed;">
+              Complete Onboarding
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- HIDDEN FILE INPUT FOR PROFILE PHOTO UPLOAD -->
+    <input type="file" id="profileAvatarFileInput" accept="image/png, image/jpeg, image/jpg" style="display: none;"
+      onchange="MallApp.handleAvatarUpload(event)">
+
+    <!-- DELETE ACCOUNT CONFIRMATION MODAL -->
+    <div class="modal-backdrop" id="deleteAccountModal" role="dialog" aria-modal="true"
+      aria-labelledby="deleteAccountTitle">
+      <div class="modal-box" style="max-width: 480px;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div
+              style="width: 36px; height: 36px; border-radius: 8px; background: rgba(239, 68, 68, 0.12); display: flex; align-items: center; justify-content: center; color: #EF4444;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                </path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="modal-title" id="deleteAccountTitle" style="color: #EF4444;">Delete MallMatrix Account</h3>
+          </div>
+          <button class="modal-close-btn" onclick="MallApp.closeDeleteAccountModal()"
+            aria-label="Close modal">&times;</button>
+        </div>
+        <div style="padding: 16px 20px;">
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+            This action is permanent and cannot be undone. All personal preferences, saved credentials, and assigned
+            role linkages will be permanently archived.
+          </p>
+          <div
+            style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+            <p style="font-size: 0.82rem; color: var(--text); font-weight: 500;">
+              Please type <strong style="color: #EF4444; font-family: monospace;">DELETE</strong> to confirm:
+            </p>
+          </div>
+          <div class="form-group">
+            <label for="deleteAccountInput"
+              style="font-size: 0.82rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 6px;">Confirmation
+              phrase</label>
+            <input type="text" id="deleteAccountInput" class="profile-input" placeholder="Type DELETE here"
+              autocomplete="off" oninput="MallApp.handleDeleteAccountInputChange(this.value)" style="width: 100%;">
+          </div>
+        </div>
+        <div class="modal-footer"
+          style="display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); background: var(--surface);">
+          <button type="button" class="clean-btn" onclick="MallApp.closeDeleteAccountModal()">Cancel</button>
+          <button type="button" id="confirmDeleteAccountBtn" class="btn-create-order" disabled
+            style="background: #EF4444; color: #fff; opacity: 0.5; cursor: not-allowed;"
+            onclick="MallApp.confirmDeleteAccount()">
+            Permanently Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <!-- ========================================================
+       3. 404 NOT FOUND VIEW (Rendered on unknown routes)
+       ======================================================== -->
+  <div class="not-found-view" id="view-not-found" style="display: none;">
+    <div class="not-found-card">
+      <div class="not-found-code">404</div>
+      <h1 class="not-found-title">Page not found</h1>
+      <p class="not-found-desc">The page you are looking for doesn't exist or has been moved.</p>
+      <a href="/dashboard" class="not-found-btn" onclick="MallApp.navigateRoute('/dashboard', event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Go to dashboard</span>
+      </a>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+langflow.env
+*.local
+
+# Python Virtual Environments & Cache
+venv/
+env/
+ENV/
+langflow-env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Node & Frontend Build Artifacts
+node_modules/
+dist/
+*.log
+
+# Supabase CLI Temp Files
+supabase/.temp/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
